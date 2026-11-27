@@ -433,3 +433,31 @@ test("bounded revision fills an undersized view and reuses both results", async 
   assert.ok(events[1].row.claims[0].text.includes("journal"));
   store.close();
 });
+
+test("the exhibit maps each encoded bit to one square and its symbol decodes to the pinned payload", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { runInNewContext } = await import("node:vm");
+  const fixture = new URL("./docs/zoom/", import.meta.url);
+  const qr = JSON.parse(await readFile(new URL("trace.json", fixture), "utf8"));
+  assert.equal(new Set(qr.bits).size, qr.bytes.length * 8);
+  assert.equal(qr.bits.length, qr.bytes.length * 8);
+  assert.ok(qr.bits.every(i => Number.isInteger(i) && i >= 0 && i < qr.size ** 2));
+  for (const [i, block] of qr.blocks.entries()) {
+    const bytes = qr.bytes.filter(b => b.block === i);
+    assert.equal(bytes.filter(b => b.check).length, block.checks);
+    assert.equal(bytes.filter(b => !b.check).length, block.data);
+  }
+  const sandbox = { module: { exports: {} }, exports: {} };
+  runInNewContext(await readFile(new URL("vendor/jsQR-1.4.0.min.js", fixture), "utf8"), sandbox);
+  const unit = 5, width = (qr.size + 8) * unit;
+  const pixels = new Uint8ClampedArray(width * width * 4).fill(255);
+  for (let y = 0; y < width; y++) {
+    for (let x = 0; x < width; x++) {
+      if (qr.rows[Math.floor(y / unit) - 4]?.[Math.floor(x / unit) - 4] === "1") {
+        const start = (y * width + x) * 4;
+        pixels.fill(0, start, start + 3);
+      }
+    }
+  }
+  assert.equal(sandbox.module.exports(pixels, width, width)?.data, qr.url);
+});

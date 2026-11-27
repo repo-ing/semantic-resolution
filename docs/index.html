@@ -1,877 +1,158 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Resolution reader</title
-  ><style>* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #f9f7f1;
-  color: #202d28;
-  font:
-    16px/1.55 "Source Sans 3",
-    system-ui,
-    sans-serif;
-}
-header {
-  padding: 1.2rem 5vw;
-  background: #1a3932;
-  color: white;
-  font:
-    2rem Georgia,
-    serif;
-}
-header span {
-  font: 14px system-ui;
-  margin-left: 1rem;
-  color: #ceddd3;
-}
-main {
-  max-width: 1220px;
-  margin: auto;
-  padding: 2rem 5vw;
-}
-textarea {
-  display: block;
-  width: 100%;
-  margin: 0.5rem 0 1rem;
-  border: 1px solid #949f94;
-  background: #fffefa;
-  padding: 0.8rem;
-  font: inherit;
-}
-button {
-  background: #244e43;
-  border: 0;
-  border-radius: 3px;
-  color: white;
-  padding: 0.6rem 1rem;
-  cursor: pointer;
-}
-label {
-  font-weight: 600;
-}
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-input {
-  accent-color: #346f58;
-  flex: 1;
-}
-.columns {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 2rem;
-}
-.columns section,
-.columns aside {
-  min-width: 0;
-}
-h1,
-h2 {
-  font:
-    1.5rem Georgia,
-    serif;
-}
-#reading,
-#source {
-  font:
-    1.1rem/1.7 Georgia,
-    serif;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 58vh;
-  overflow: auto;
-  margin: 0;
-}
-#source {
-  padding: 1rem;
-  background: #eaece3;
-}
-.claim,
-.passage {
-  cursor: pointer;
-}
-.claim {
-  display: block;
-  padding: 0.4rem;
-  border-left: 3px solid transparent;
-}
-.active {
-  background: #e5eadd;
-  border-color: #38705c;
-}
-.passage.active {
-  background: #f4d799;
-}
-.token {
-  display: inline-block;
-}
-.refs {
-  font: 12px system-ui;
-  color: #446050;
-  margin: 0.4rem;
-}
-.refs button {
-  background: transparent;
-  color: inherit;
-  text-decoration: underline;
-  padding: 0.2rem;
-}
-#status {
-  color: #49604f;
-}
-#error {
-  color: #952f26;
-}
-@media (max-width: 680px) {
-  .columns {
-    grid-template-columns: 1fr;
-  }
-  #source {
-    max-height: 32vh;
-  }
-}
-.imports,
-.tools,
-.map {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
-.imports label,
-.imports form {
-  font-size: 0.86rem;
-}
-.imports input {
-  max-width: 16rem;
-}
-.tools button {
-  background: #e1e9de;
-  color: #214332;
-}
-.map input {
-  min-width: 6rem;
-}
-.imports[hidden],
-button[hidden],
-a[hidden] {
-  display: none;
-}
-</style>
-  <header>Resolution <span>The night train</span><a style="float:right;color:inherit;font:16px system-ui;margin-top:.5rem" href="https://github.com/repo-ing/semantic-resolution">View on GitHub ↗</a></header>
-  <main>
-    <form id="importer">
-      <label for="input">Source document</label
-      ><textarea
-        id="input"
-        rows="5"
-        required
-        placeholder="Paste a document to read at different lengths"
-      ></textarea
-      ><button>Open document</button>
-    </form>
-    <div class="imports">
-      <label
-        >Open file
-        <input
-          id="file"
-          type="file"
-          accept=".pdf,.epub,.html,.htm,.txt,.md,.markdown,.json,.csv"
-      /></label>
-      <form id="linkForm">
-        <label for="url">Article URL</label>
-        <input type="url" id="url" required placeholder="https://…" /><button>
-          Open link
-        </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GitHub Zoom — Can you break a QR code?</title>
+    <meta
+      name="description"
+      content="Scratch a real QR code, watch it decode, then zoom inside the open-source algorithm that makes it work."
+    />
+    <meta property="og:title" content="Can you break a QR code?" />
+    <meta
+      property="og:description"
+      content="A playable journey from a QR code to the source lines behind it."
+    />
+    <meta
+      property="og:image"
+      content="https://repo-ing.github.io/semantic-resolution/zoom/preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="zoom/style.css" />
+    <script defer src="zoom/vendor/jsQR-1.4.0.min.js"></script>
+    <script type="module" src="zoom/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><i class="logo" aria-hidden="true"></i>Resolution</a
+      ><span class="product">GitHub Zoom</span
+      ><button class="plain openRepo">Open repository <span>↗</span></button>
+    </header>
+    <main id="lab">
+      <section class="hero">
+        <div class="story">
+          <a class="repo" id="repoLink" target="_blank" rel="noopener"
+            >nayuki <b>/ QR-Code-generator</b> ↗</a
+          >
+          <div id="copy">
+            <h1 id="headline">Can you break<br /><em>a QR code?</em></h1>
+            <p class="lead" id="lead">
+              Scratch the squares. See if the code still scans. Then follow the
+              damaged bits into the algorithm that brings them back.
+            </p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="act">
+              Add a scratch <span>↗</span></button
+            ><button class="link" id="inside">See inside →</button
+            ><button class="link" id="reset">Reset</button>
+          </div>
+          <p class="fact" id="fact"></p>
+        </div>
+        <div class="specimen" id="specimen">
+          <div class="stagebar">
+            <span id="stageTitle">QR symbol</span
+            ><span class="state" id="decodeStatus" role="status">Loading</span>
+          </div>
+          <canvas
+            id="figure"
+            aria-label="QR code experiment. Drag to erase squares or use Add a scratch."
+          ></canvas>
+          <div id="sourcePanel" hidden>
+            <div class="filebar"><span>TS</span> qrcodegen.ts</div>
+            <pre id="excerpt"></pre>
+            <a id="sourceLink" target="_blank" rel="noopener"
+              >Open these lines on GitHub ↗</a
+            >
+          </div>
+          <div class="stagefoot">
+            <span id="legend">Drag to scratch</span
+            ><span id="measurement"></span>
+          </div>
+        </div>
+      </section>
+      <nav class="depth" aria-label="Zoom depth">
+        <div class="depthTitle">
+          Zoom depth <small>Use the slider or ← →</small>
+        </div>
+        <div class="rail">
+          <input
+            id="zoom"
+            aria-label="Zoom into the implementation"
+            type="range"
+            min="0"
+            max="300"
+            step="1"
+            value="0"
+          />
+          <div class="stops">
+            <button data-stop="0">Symbol</button
+            ><button data-stop="1">Blocks</button
+            ><button data-stop="2">Repair</button
+            ><button data-stop="3">Source</button>
+          </div>
+        </div>
+      </nav>
+    </main>
+    <main id="explorer" hidden>
+      <div class="explorehead">
+        <div>
+          <div class="repo">Repository explorer</div>
+          <h1 id="projectName"></h1>
+        </div>
+        <button class="plain backLab">← QR experiment</button>
+      </div>
+      <p class="lead" id="projectDescription"></p>
+      <nav id="crumb" aria-label="Source path"></nav>
+      <section class="files">
+        <div class="listHead" id="listHead">Repository</div>
+        <div
+          id="treeMap"
+          aria-label="Repository map by indexed file size"
+        ></div>
+        <div id="fileList"></div>
+        <div id="fileView" hidden>
+          <a id="fileLink" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <pre id="fileCode"></pre>
+        </div>
+      </section>
+      <p id="explorerMsg" role="status"></p>
+    </main>
+    <footer>
+      <div>
+        <span class="dot"></span
+        ><span id="footTitle">Nayuki’s QR Code generator</span
+        ><a
+          id="revision"
+          href="https://github.com/nayuki/QR-Code-generator/commit/9a217d443937f60cc56c1458c39a211d7f2d3af5"
+          target="_blank"
+          rel="noopener"
+          >9a217d4 ↗</a
+        >
+      </div>
+      <button id="share" class="plain">Copy this view <span>↗</span></button
+      ><a href="reader.html">Text reader</a
+      ><a href="https://github.com/repo-ing/semantic-resolution">GitHub ↗</a>
+    </footer>
+    <dialog id="picker">
+      <form id="repoForm">
+        <button type="button" class="close" aria-label="Close">×</button>
+        <h2>Open a repository</h2>
+        <p>
+          Follow its directory tree into a file and share a link to a line of
+          code.
+        </p>
+        <label for="repoInput">Public GitHub URL or owner/repo</label
+        ><input
+          id="repoInput"
+          placeholder="e.g. sindresorhus/slugify"
+          required
+        /><button class="primary">Explore repository →</button>
+        <p id="formMsg" role="status"></p>
       </form>
-      <label
-        >Recent documents
-        <select id="recent">
-          <option value="">Choose a document</option>
-        </select></label
-      >
-    </div>
-    <section id="desk" hidden>
-      <p>Choose <strong>Brief</strong> to zoom out, or select a § citation to highlight its original passage.</p><div class="controls">
-        <label for="budget">Reading length <output id="count"></output></label
-        ><input id="budget" type="range" min="1" /><button id="stop">
-          Stop generation
-        </button>
-      </div>
-      <div class="tools">
-        <button data-size="20">Brief</button
-        ><button data-size="80">Paragraph</button
-        ><button data-size="full">Full source</button
-        ><button id="copy">Copy view</button
-        ><button id="export">Save offline reader</button
-        ><a id="original" hidden>Download original</a>
-      </div>
-      <label class="map"
-        >Source position <input id="position" type="range" min="0" value="0"
-      /></label>
-      <p id="status" role="status"></p>
-      <div class="columns">
-        <section>
-          <h1>Reading view</h1>
-          <div id="reading"></div>
-        </section>
-        <aside>
-          <h2>Original evidence</h2>
-          <pre id="source"></pre>
-        </aside>
-      </div>
-    </section>
-    <p id="error" role="alert"></p>
-  </main>
-  <script>globalThis.offlineDocument={"doc":{"id":"1babaf900cff090388c5bf69f03be2dd472e22f998a75c27ae4bd17c56d7c0fe","source":"The night train\n\nThe last train leaves the harbor at 11:40 each night. For most of the year, the conductor sees the same four passengers on the final stretch: a baker, a nurse and two sisters who clean the station.\n\nIn October, the railway tried turning off the platform lights ten minutes after each departure. The change saved electricity at the small stations, but it left the baker sorting delivery crates in the dark. At the end of the first week, she wrote to the station manager.\n\nThe manager moved the switch beside the platform door and added a fifteen-minute timer. Anyone finishing a task could press it once. The following Friday the baker loaded her last crate, tapped the switch for the cleaners and walked home.\n","blocks":[{"hash":"654dc56e6066eabd98139349947d3aaebee92674fc43dcc671d87430230f25ba","start":0,"end":15},{"hash":"6962393075eee9cbadacf2b2e842a3b98f03a8d36b2a5f19abbc4273cbcde178","start":17,"end":70},{"hash":"e889fe0c080feadb94b7070517365f2346259d14e67aaed1520d555bffb9eaff","start":71,"end":214},{"hash":"a3ffd7d64d52f2273c1fae55d9553dca4a4e04e2b9828e1d9c95c5ec22ac1857","start":216,"end":311},{"hash":"5c128de0f36f8b7451f8123142b3fd3582e835cc06d6417a8fb772824a9e6979","start":312,"end":422},{"hash":"8b71c54cdc0c9cb03e79db6e7d7f3da74dcfb2ff6a477bddd272f6b66ca49b1f","start":423,"end":486},{"hash":"268aa5ff96ef082af08c384b742a25d153a5f2e11d984034d8c77c1439cf071b","start":488,"end":575},{"hash":"d4ca9b1ccc9b4108239db8be23c8e41d45db91efbe685999ee73c26c446878ce","start":576,"end":620},{"hash":"e7580e500b501f1807c7e18b7fda7aaaff93c43e7900841fdec229d585aaa630","start":621,"end":726}]},"levels":[[80,[{"first":0,"last":9,"claims":[{"text":"The night train, leaving at 11:40, rarely sees passengers change despite the conductor's routine.","evidence":[{"hash":"654dc56e6066eabd98139349947d3aaebee92674fc43dcc671d87430230f25ba","start":0,"end":15},{"hash":"6962393075eee9cbadacf2b2e842a3b98f03a8d36b2a5f19abbc4273cbcde178","start":17,"end":70},{"hash":"e889fe0c080feadb94b7070517365f2346259d14e67aaed1520d555bffb9eaff","start":71,"end":214}],"status":"unreviewed"},{"text":"In October, the railway tried turning off the platform lights ten minutes after each departure.","evidence":[{"hash":"a3ffd7d64d52f2273c1fae55d9553dca4a4e04e2b9828e1d9c95c5ec22ac1857","start":216,"end":311}],"status":"excerpt"},{"text":"The change saved electricity at the small stations, but it left the baker sorting delivery crates in the dark.","evidence":[{"hash":"5c128de0f36f8b7451f8123142b3fd3582e835cc06d6417a8fb772824a9e6979","start":312,"end":422}],"status":"excerpt"},{"text":"The manager moved the switch beside the platform door and added a fifteen-minute timer.","evidence":[{"hash":"268aa5ff96ef082af08c384b742a25d153a5f2e11d984034d8c77c1439cf071b","start":488,"end":575}],"status":"excerpt"},{"text":"The following Friday the baker loaded her last crate, tapped the switch for the cleaners and walked home.","evidence":[{"hash":"e7580e500b501f1807c7e18b7fda7aaaff93c43e7900841fdec229d585aaa630","start":621,"end":726}],"status":"excerpt"}]}]],[20,[{"first":0,"last":9,"claims":[{"text":"The night train, leaving at 11:40, rarely sees passengers change despite the conductor's routine.","evidence":[{"hash":"654dc56e6066eabd98139349947d3aaebee92674fc43dcc671d87430230f25ba","start":0,"end":15},{"hash":"6962393075eee9cbadacf2b2e842a3b98f03a8d36b2a5f19abbc4273cbcde178","start":17,"end":70},{"hash":"e889fe0c080feadb94b7070517365f2346259d14e67aaed1520d555bffb9eaff","start":71,"end":214}],"status":"unreviewed"}]}]]]}</script><script type='module'>const wordCount = (s) => s.match(/\S+/gu)?.length ?? 0;
-const functional = new Set("a an the it is was were for as of and or but by be at that then to from with in on which this these those have has he she they them their our its we are of may can".split(" "));
-const terms = (text) => new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((t) => !functional.has(t)));
-function analyze(texts, blocks = []) {
-    const bags = texts.map(terms), df = new Map();
-    for (const bag of bags)
-        for (const term of bag)
-            df.set(term, (df.get(term) ?? 0) + 1);
-    return texts.map((text, i) => {
-        const bag = bags[i], length = wordCount(text);
-        let shared = 0;
-        for (const term of bag)
-            shared += Math.log2(df.get(term) ?? 1);
-        const split = blocks[i] &&
-            (blocks[i - 1]?.end === blocks[i].start ||
-                blocks[i + 1]?.start === blocks[i].end);
-        const dependent = /^(?:first(?:ly)?|second(?:ly)?|last(?:ly)?),?\s+that\b/iu.test(text);
-        const complete = !split &&
-            !dependent &&
-            !(i > 0 &&
-                /^\p{Ll}/u.test(text) &&
-                !/[.!?。！？][”"')\]]*$/u.test(texts[i - 1])) &&
-            /[.!?。！？][”"')\]]*$/u.test(text);
-        const score = shared / Math.max(1, bag.size) ** 0.75 +
-            (complete ? 1 : -5) +
-            (/\d/u.test(text) ? 1.5 : 0) +
-            1 / (1 + i);
-        return { text, length, complete, score };
-    });
-}
-function rank(passages, first, last) {
-    return Array.from({ length: last - first }, (_, i) => first + i).sort((a, b) => passages[b].score - passages[a].score || a - b);
-}
-// Fill spare space with complete original sentences, each tied to its own occurrence.
-function compose(passages, blocks, order, budget, initial = []) {
-    const claims = [...initial], used = new Set(claims.flatMap((c) => c.evidence.map((b) => b.start)));
-    const seen = new Set(claims.map((c) => c.text));
-    // An isolated backward reference is a poor stand-alone excerpt.
-    const selectable = (i) => passages[i].complete &&
-        (!/^(?:by (?:this|that|these|those)|this (?:granted|being)|in (?:this|that) case|the (?:former|latter)\b)/iu.test(passages[i].text) ||
-            (i > 0 && used.has(blocks[i - 1].start)));
-    let remaining = budget - claims.reduce((n, c) => n + wordCount(c.text), 0);
-    // Once generation finishes, pack whole evidence sentences into the unused word budget.
-    // The bounded 0/1 knapsack favors fuller readings, breaking ties by lexical relevance.
-    if (initial.length && remaining > 0 && remaining <= 256) {
-        const candidates = order.filter((i) => selectable(i) &&
-            passages[i].length > 0 &&
-            passages[i].length <= remaining &&
-            !used.has(blocks[i].start) &&
-            !seen.has(passages[i].text));
-        const packed = new Map([
-            [0, { score: 0, ids: [] }],
-        ]);
-        const considered = new Set();
-        for (const i of candidates.slice(0, 64)) {
-            const p = passages[i];
-            if (considered.has(p.text))
-                continue;
-            considered.add(p.text);
-            for (const [spent, state] of [...packed]) {
-                const next = spent + p.length, score = state.score + p.score;
-                if (next <= remaining && score > (packed.get(next)?.score ?? -Infinity))
-                    packed.set(next, { score, ids: [...state.ids, i] });
-            }
-        }
-        order = packed.get(Math.max(...packed.keys())).ids;
-    }
-    for (const i of order) {
-        const p = passages[i], b = blocks[i];
-        if (!selectable(i) ||
-            p.length > remaining ||
-            used.has(b.start) ||
-            seen.has(p.text))
-            continue;
-        claims.push({ text: p.text, evidence: [b], status: "excerpt" });
-        remaining -= p.length;
-        seen.add(p.text);
-        if (!remaining)
-            break;
-    }
-    if (!claims.length && order.length) {
-        const i = order[0], p = passages[i];
-        const tokens = p.text.match(/\S+\s*/gu) ?? [];
-        claims.push({
-            text: tokens.slice(0, budget).join("").trimEnd() +
-                (tokens.length > budget ? "…" : ""),
-            evidence: [blocks[i]],
-            status: "excerpt",
-        });
-    }
-    return claims.sort((a, b) => a.evidence[0].start - b.evidence[0].start);
-}
-function preparePreview(doc) {
-    const bytes = new TextEncoder().encode(doc.source), decoder = new TextDecoder("utf-8", { ignoreBOM: true });
-    const passages = analyze(doc.blocks.map((b) => decoder.decode(bytes.subarray(b.start, b.end))), doc.blocks);
-    const order = rank(passages, 0, passages.length);
-    return (budget) => passages.length
-        ? [
-            {
-                first: 0,
-                last: passages.length,
-                claims: compose(passages, doc.blocks, order, budget),
-            },
-        ]
-        : [];
-}
-
-
-let preview,
-  cache = new Map();
-const offline = globalThis.offlineDocument;
-const shelf = () => {
-  try {
-    return JSON.parse(localStorage.getItem("resolution-shelf") || "[]");
-  } catch {
-    return [];
-  }
-};
-const el = (id) => document.getElementById(id);
-let doc,
-  rows = [],
-  anchor = 0,
-  active,
-  version = 0,
-  timer,
-  verbatim = false;
-const positions = () =>
-  [...el("reading").querySelectorAll(".token")].reduce((map, t) => {
-    const key = t.dataset.key;
-    if (!map.has(key)) map.set(key, []);
-    map.get(key).push(t.getBoundingClientRect());
-    return map;
-  }, new Map());
-function nearest() {
-  const direct = rows.findIndex((r) =>
-    r.claims.some((c) =>
-      c.evidence.some((b) => anchor >= b.start && anchor < b.end),
-    ),
-  );
-  if (direct >= 0) return direct;
-  const i = rows.findIndex((r) => doc.blocks[r.last - 1].end > anchor);
-  return i < 0 ? rows.length - 1 : i;
-}
-function highlight(scroll) {
-  const i = nearest();
-  const selected = verbatim
-    ? [...el("reading").children].find(
-        (b) => anchor >= +b.dataset.start && anchor < +b.dataset.end,
-      )
-    : el("reading").children[i];
-  for (const row of el("reading").children)
-    row.classList.toggle("active", row === selected);
-  const blocks = el("source").querySelectorAll(".passage");
-  for (const b of blocks)
-    b.classList.toggle(
-      "active",
-      anchor >= +b.dataset.start && anchor < +b.dataset.end,
-    );
-  if (scroll && selected)
-    el("reading").scrollTop +=
-      selected.getBoundingClientRect().top -
-      el("reading").getBoundingClientRect().top;
-}
-function pick(b, goSource) {
-  anchor = b.start;
-  el("position").value = doc.blocks.findIndex((x) => x.start === b.start);
-  highlight(!goSource);
-  if (goSource) {
-    const node = el("source").querySelector('[data-start="' + anchor + '"]');
-    if (node)
-      el("source").scrollTop +=
-        node.getBoundingClientRect().top -
-        el("source").getBoundingClientRect().top;
-  }
-}
-function appendTokens(parent, text, start) {
-  for (const word of text.split(/(\s+)/u)) {
-    if (!word.trim()) {
-      parent.append(word);
-      continue;
-    }
-    const token = document.createElement("span");
-    token.className = "token";
-    token.textContent = word;
-    token.dataset.key = start + "|" + word.toLowerCase();
-    parent.append(token);
-  }
-}
-function sourceView(pane = el("source")) {
-  const bytes = new TextEncoder().encode(doc.source),
-    decoder = new TextDecoder("utf-8", { ignoreBOM: true });
-  pane.replaceChildren();
-  let pos = 0;
-  for (const b of doc.blocks) {
-    pane.append(decoder.decode(bytes.slice(pos, b.start)));
-    const span = document.createElement("span");
-    span.className = "passage";
-    span.tabIndex = 0;
-    Object.assign(span.dataset, { start: b.start, end: b.end });
-    const text = decoder.decode(bytes.slice(b.start, b.end));
-    if (pane === el("reading") && doc.source.length < 100000)
-      appendTokens(span, text, b.start);
-    else span.textContent = text;
-    span.onclick = () => pick(b, pane === el("reading"));
-    span.onkeydown = (e) => {
-      if (e.key === "Enter") pick(b, pane === el("reading"));
-    };
-    pane.append(span);
-    pos = b.end;
-  }
-  pane.append(decoder.decode(bytes.slice(pos)));
-}
-function draw() {
-  const pane = el("reading"),
-    old = positions();
-  pane.replaceChildren();
-  if (verbatim) {
-    sourceView(pane);
-  } else
-    for (const row of rows) {
-      const group = document.createElement("div");
-      for (const c of row.claims) {
-        const claim = document.createElement("span");
-        claim.className = "claim";
-        appendTokens(claim, c.text, c.evidence[0].start);
-        claim.onclick = () => pick(c.evidence[0], true);
-        const refs = document.createElement("span");
-        refs.className = "refs";
-        refs.append(c.status === "excerpt" ? "Excerpt " : "Unreviewed ");
-        for (const b of c.evidence) {
-          const a = document.createElement("button");
-          a.textContent =
-            "§" + (1 + doc.blocks.findIndex((x) => x.start === b.start));
-          a.title =
-            el("source").querySelector('[data-start="' + b.start + '"]')
-              ?.textContent || "";
-          const section = doc.attachment?.locations.find(
-            (section) => b.start >= section.start && b.start < section.end,
-          );
-          if (section) a.title = section.label + " · " + a.title;
-          a.onclick = (e) => {
-            e.stopPropagation();
-            pick(b, true);
-          };
-          refs.append(a);
-        }
-        claim.append(refs);
-        group.append(claim);
-      }
-      pane.append(group);
-    }
-  highlight(true);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    for (const t of pane.querySelectorAll(".token")) {
-      const from = old.get(t.dataset.key)?.shift(),
-        to = t.getBoundingClientRect();
-      if (from)
-        t.animate(
-          [
-            {
-              transform:
-                "translate(" +
-                (from.x - to.x) +
-                "px," +
-                (from.y - to.y) +
-                "px)",
-            },
-            { transform: "none" },
-          ],
-          { duration: 180, easing: "ease-out" },
-        );
-    }
-}
-async function post(path, data, signal) {
-  const r = await fetch(path, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(data),
-    signal,
-  });
-  if (!r.ok) throw new Error((await r.json()).message ?? r.statusText);
-  return r;
-}
-function cancel() {
-  clearTimeout(timer);
-  version++;
-  active?.abort();
-}
-async function read() {
-  cancel();
-  const turn = version;
-  const budget = Number(el("budget").value);
-  if (cache.has(budget) || budget >= Number(el("budget").max) || offline) {
-    verbatim = budget >= Number(el("budget").max);
-    rows = cache.get(budget) ?? preview(budget);
-    draw();
-    el("status").textContent = verbatim
-      ? "Original source"
-      : cache.has(budget)
-        ? "Saved reading"
-        : "Extractive preview";
-    return;
-  }
-  active = new AbortController();
-  try {
-    const r = await post(
-      "/read",
-      { id: doc.id, words: Number(el("budget").value) },
-      active.signal,
-    );
-    let buffer = "";
-    for await (const chunk of r.body.pipeThrough(new TextDecoderStream())) {
-      if (turn !== version) return;
-      buffer += chunk;
-      let split;
-      while ((split = buffer.indexOf("\n")) >= 0) {
-        const e = JSON.parse(buffer.slice(0, split));
-        buffer = buffer.slice(split + 1);
-        if (e.type === "preview") {
-          rows = e.rows;
-          verbatim = e.verbatim;
-          draw();
-          el("status").textContent = verbatim
-            ? "Original source"
-            : "Extractive preview · generating";
-        }
-        if (e.type === "tile") {
-          rows[e.index] = e.row;
-          draw();
-        }
-        if (e.type === "done") {
-          cache.set(budget, rows);
-          if (cache.size > 32) cache.delete(cache.keys().next().value);
-        }
-        if (e.type === "done")
-          el("status").textContent = verbatim
-            ? "Original source"
-            : "Select a citation to inspect its evidence";
-        if (e.type === "error") throw Error(e.message);
-      }
-    }
-  } catch (e) {
-    if (turn === version) el("status").textContent = e.message;
-  }
-}
-async function openDoc(getDocument) {
-  cancel();
-  const turn = version;
-  try {
-    const next = await getDocument();
-    if (turn !== version) return;
-    doc = next;
-    preview = preparePreview(doc);
-    cache = new Map(offline?.levels ?? []);
-    el("position").max = Math.max(0, doc.blocks.length - 1);
-    el("position").value = 0;
-    el("original").hidden = !doc.attachment || Boolean(offline);
-    if (doc.attachment) {
-      el("original").href = "/original/" + doc.attachment.hash;
-      el("original").download = doc.attachment.name;
-    }
-    if (!offline) {
-      const list = [
-        {
-          id: doc.id,
-          name:
-            doc.attachment?.name ||
-            doc.source.trim().slice(0, 60) ||
-            "Untitled",
-          attachment: doc.attachment,
-        },
-        ...shelf().filter((s) => s.id !== doc.id),
-      ].slice(0, 30);
-      try {
-        localStorage.setItem("resolution-shelf", JSON.stringify(list));
-      } catch {}
-      showShelf();
-    }
-    anchor = doc.blocks[0]?.start ?? 0;
-    sourceView();
-    el("budget").max = Math.max(
-      1,
-      [...el("source").children].reduce(
-        (n, b) => n + (b.textContent.match(/\S+/gu)?.length ?? 0),
-        0,
-      ),
-    );
-    el("budget").value = Math.min(80, Number(el("budget").max));
-    el("count").textContent = el("budget").value + " words";
-    el("desk").hidden = false;
-    el("error").textContent = "";
-    await read();
-  } catch (e) {
-    if (turn === version) el("error").textContent = e.message;
-  }
-}
-el("budget").oninput = () => {
-  cancel();
-  el("count").textContent = el("budget").value + " words";
-  const budget = Number(el("budget").value);
-  if (cache.has(budget) || budget >= +el("budget").max || offline) {
-    void read();
-    return;
-  }
-  verbatim = false;
-  rows = preview(budget);
-  draw();
-  el("status").textContent = "Extractive preview · generating";
-  timer = setTimeout(read, 70);
-};
-el("stop").onclick = () => {
-  cancel();
-  el("status").textContent = "Generation stopped";
-};
-
-// Remember the passage at the top when the reader scrolls either pane by hand.
-for (const pane of [el("reading"), el("source")]) {
-  let manual = false;
-  for (const event of ["wheel", "touchmove", "pointerdown", "keydown"])
-    pane.addEventListener(
-      event,
-      () => {
-        manual = true;
-      },
-      { passive: true },
-    );
-  pane.addEventListener("scroll", () => {
-    if (!manual) return;
-    const edge = pane.getBoundingClientRect().top;
-    const nodes = [...pane.children];
-    const i = nodes.findIndex(
-      (n) => n.getBoundingClientRect().bottom > edge + 1,
-    );
-    if (i >= 0)
-      anchor =
-        nodes[i].dataset.start !== undefined
-          ? +nodes[i].dataset.start
-          : (rows[i]?.claims[0].evidence[0].start ?? anchor);
-    highlight(false);
-  });
-  pane.addEventListener("scrollend", () => {
-    manual = false;
-  });
-}
-
-function showShelf() {
-  const list = el("recent");
-  list.replaceChildren(new Option("Choose a document", ""));
-  for (const d of shelf()) list.add(new Option(d.name, d.id));
-}
-el("importer").onsubmit = (e) => {
-  e.preventDefault();
-  void openDoc(async () =>
-    (await post("/import", { source: el("input").value })).json(),
-  );
-};
-el("file").onchange = () => {
-  const file = el("file").files[0];
-  if (file)
-    void openDoc(async () => {
-      const r = await fetch("/file", {
-        method: "POST",
-        body: file,
-        headers: {
-          "content-type": "application/octet-stream",
-          "x-file-name": encodeURIComponent(file.name),
-        },
-      });
-      const data = await r.json();
-      if (!r.ok) throw Error(data.message);
-      return data;
-    });
-  el("file").value = "";
-};
-el("linkForm").onsubmit = (e) => {
-  e.preventDefault();
-  void openDoc(async () =>
-    (await post("/url", { url: el("url").value })).json(),
-  );
-};
-el("recent").onchange = () => {
-  const saved = shelf().find((s) => s.id === el("recent").value);
-  if (saved)
-    void openDoc(async () => ({
-      ...(await (await post("/document", { id: saved.id })).json()),
-      attachment: saved.attachment,
-    }));
-};
-function setSize(value) {
-  el("budget").value = value;
-  el("budget").dispatchEvent(new Event("input"));
-}
-for (const button of document.querySelectorAll("[data-size]"))
-  button.onclick = () =>
-    setSize(
-      button.dataset.size === "full" ? el("budget").max : button.dataset.size,
-    );
-el("position").oninput = () => {
-  const b = doc.blocks[+el("position").value];
-  if (b) {
-    pick(b, true);
-    highlight(true);
-  }
-};
-el("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(
-      verbatim
-        ? doc.source
-        : rows.flatMap((r) => r.claims.map((c) => c.text)).join("\n"),
-    );
-    el("status").textContent = "Copied reading";
-  } catch {
-    el("status").textContent = "Clipboard unavailable";
-  }
-};
-document.addEventListener("keydown", (e) => {
-  if (
-    !doc ||
-    e.metaKey ||
-    e.ctrlKey ||
-    e.altKey ||
-    e.target.matches("textarea,input:not([type=range]),select")
-  )
-    return;
-  const sizes = {
-    1: 20,
-    2: 80,
-    3: el("budget").max,
-    "+": Math.ceil(+el("budget").value * 1.25) + 1,
-    "-": Math.max(1, Math.floor(+el("budget").value / 1.25)),
-  };
-  if (e.key in sizes) {
-    e.preventDefault();
-    setSize(sizes[e.key]);
-  }
-  if (e.key === "Escape") el("stop").click();
-});
-el("reading").addEventListener(
-  "wheel",
-  (e) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      setSize(
-        Math.max(
-          1,
-          Math.round(+el("budget").value * (e.deltaY < 0 ? 1.15 : 0.85)),
-        ),
-      );
-    }
-  },
-  { passive: false },
-);
-el("export").onclick = async () => {
-  try {
-    const [html, css, lens, reader] = await Promise.all(
-      ["/", "/style.css", "/lens.js", "/reader.js"].map(async (path) =>
-        (await fetch(path)).text(),
-      ),
-    );
-    const payload = JSON.stringify({ doc, levels: [...cache] }).replaceAll(
-      "<",
-      "\\u003c",
-    );
-    const code =
-      lens.replace(/^export /gm, "") +
-      "\n" +
-      reader.replace(/^import [^;]+;/m, "");
-    const output = html
-      .replace(
-        /<link[^>]*href="\/style.css"[^>]*>/,
-        "<style>" + css + "</style>",
-      )
-      .replace(
-        /<script type="module" src="\/reader.js"><\/script>/,
-        () =>
-          "<script>globalThis.offlineDocument=" +
-          payload +
-          "<" +
-          "/script><script type='module'>" +
-          code.replace(/<\/script/gi, "<\\/script") +
-          "<" +
-          "/script>",
-      );
-    const url = URL.createObjectURL(new Blob([output], { type: "text/html" })),
-      a = document.createElement("a");
-    a.href = url;
-    a.download = "resolution-reader.html";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch (e) {
-    el("error").textContent = e.message;
-  }
-};
-if (offline) {
-  el("importer").hidden = true;
-  document.querySelector(".imports").hidden = true;
-  el("export").hidden = true; el("stop").hidden = true;
-  void openDoc(async () => offline.doc);
-} else showShelf();
-let pinch;
-const pane = el("reading");
-const distance = (touches) =>
-  Math.hypot(
-    touches[0].clientX - touches[1].clientX,
-    touches[0].clientY - touches[1].clientY,
-  );
-pane.addEventListener(
-  "touchstart",
-  (e) => {
-    if (e.touches.length === 2)
-      pinch = {
-        distance: distance(e.touches),
-        budget: Number(el("budget").value),
-      };
-  },
-  { passive: true },
-);
-pane.addEventListener(
-  "touchmove",
-  (e) => {
-    if (pinch && e.touches.length === 2 && pinch.distance > 0) {
-      e.preventDefault();
-      setSize(
-        Math.max(
-          1,
-          Math.round((pinch.budget * distance(e.touches)) / pinch.distance),
-        ),
-      );
-    }
-  },
-  { passive: false },
-);
-pane.addEventListener("touchend", () => {
-  pinch = undefined;
-});
-pane.addEventListener("touchcancel", () => {
-  pinch = undefined;
-});
-</script>
+      <button class="link backLab">Open the QR experiment</button>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
 </html>

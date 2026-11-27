@@ -1,12 +1,16 @@
 # Resolution
 
-**Zoom a document from a paragraph to a sentence and back. Click any citation to see the words behind it.**
+**What if you could zoom into an explanation until you reached the source code?**
 
-[**Try the interactive demo →**](https://repo-ing.github.io/semantic-resolution/) · [Run locally](#run-locally) · [Benchmark results](bench/V2.md)
+[**Play GitHub Zoom →**](https://repo-ing.github.io/semantic-resolution/) · [Try the text reader](https://repo-ing.github.io/semantic-resolution/reader.html) · [Run locally](#run-locally) · [Benchmarks](bench/V2.md)
 
-[![Resolution showing a condensed reading beside its original passages](docs/reader.png)](https://repo-ing.github.io/semantic-resolution/)
+[![A scratched QR code unfolds into four error-correction blocks and the source code that produced them](docs/zoom/zoom.gif)](https://repo-ing.github.io/semantic-resolution/)
 
-Try **Brief**, select a § citation, then choose **Full source**. The reader keeps your place even when the shorter reading leaves that passage out. The demo includes a short story and two saved readings. It runs entirely in your browser.
+**Can you break a QR code?** Drag across the squares. A real decoder tries to read what’s left. Choose **Follow the scratch** to watch those same bits rearrange into blocks. Zoom once more to see which block took the most damage, then open the exact lines that computed its check bytes. **Copy this view** lets someone else replay your damage pattern.
+
+The guided experiment uses [Nayuki’s QR encoder](https://github.com/nayuki/QR-Code-generator) and [jsQR](https://github.com/cozmo/jsQR). Choose **Open repository** to explore another public GitHub project by directory size, file, declaration and source line. These maps use GitHub’s public API and pin shared links to the revision you opened.
+
+Resolution also works with prose. In the [text reader](https://repo-ing.github.io/semantic-resolution/reader.html), switch to **Brief**, select a citation, then expand to **Full source**. The reader keeps your place across levels of detail.
 
 ## Run locally
 
