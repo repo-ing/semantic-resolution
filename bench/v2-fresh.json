@@ -1,0 +1,204 @@
+{
+  "revision": "5583f64ae0ca3f426e81b7aa88ab2043687eeb91",
+  "model": "qwen2.5:3b",
+  "order": [
+    "resolution",
+    "threadcount"
+  ],
+  "budget": {
+    "calls": 2,
+    "predictedTokens": 256,
+    "seed": 42
+  },
+  "results": [
+    {
+      "side": "resolution",
+      "document": "library-hours",
+      "targetWords": 20,
+      "sourceWords": 67,
+      "outputWords": 14,
+      "ingestMs": 7.674332999999933,
+      "previewSetupMs": 1.096166999999923,
+      "clientPreviewMs": 0.2712500000000091,
+      "previewMs": 13.767833999999993,
+      "coldMs": 1501.384667,
+      "warmMs": 1.4897919999998521,
+      "coldCalls": 1,
+      "coldTokens": 17,
+      "warmCalls": 0,
+      "navigationUs": 0.23910000000000764,
+      "rssKiB": 63728,
+      "claims": [
+        {
+          "text": "The public library counted 86 visits during its first extended Friday evening in June.",
+          "kind": "excerpt",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "tide-log",
+      "targetWords": 20,
+      "sourceWords": 69,
+      "outputWords": 13,
+      "ingestMs": 3.608042000000296,
+      "previewSetupMs": 0.06187499999987267,
+      "clientPreviewMs": 0.011999999999716238,
+      "previewMs": 2.8611249999999018,
+      "coldMs": 824.90425,
+      "warmMs": 1.0823749999999563,
+      "coldCalls": 1,
+      "coldTokens": 28,
+      "warmCalls": 0,
+      "navigationUs": 0.026720900000009352,
+      "rssKiB": 64176,
+      "claims": [
+        {
+          "text": "The harbour office recovered two handwritten tide logs from the old signal hut.",
+          "kind": "excerpt",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "candle-wick",
+      "targetWords": 64,
+      "sourceWords": 1210,
+      "outputWords": 64,
+      "ingestMs": 2.2842500000001564,
+      "previewSetupMs": 0.7091669999999795,
+      "clientPreviewMs": 0.2055000000000291,
+      "previewMs": 4.037917000000107,
+      "coldMs": 862.9224589999999,
+      "warmMs": 0.7480409999998301,
+      "coldCalls": 1,
+      "coldTokens": 28,
+      "warmCalls": 0,
+      "navigationUs": 0.03827499999997599,
+      "rssKiB": 72064,
+      "claims": [
+        {
+          "text": "But how does the flame get hold of the fuel?",
+          "kind": "excerpt",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "There is a beautiful point about that—_capillary attraction_[4].",
+          "kind": "excerpt",
+          "passages": [
+            1
+          ]
+        },
+        {
+          "text": "We may consider the plate to be the candle, and the salt the wick, and this solution the melted tallow.",
+          "kind": "excerpt",
+          "passages": [
+            10
+          ]
+        },
+        {
+          "text": "In fact, wicks can be made of wire gauze; a vessel is porous as water seeps out from its bottom.",
+          "kind": "unreviewed",
+          "passages": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "text": "You see this bit of cane.",
+          "kind": "excerpt",
+          "passages": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "library-hours",
+      "targetWords": 20,
+      "sourceWords": 67,
+      "outputWords": 7,
+      "ingestMs": 3.7794999999996435,
+      "previewSetupMs": 0.0004580000004352769,
+      "clientPreviewMs": 0.42304199999944103,
+      "previewMs": 0.42304199999944103,
+      "coldMs": 1034.559083,
+      "warmMs": 0.5879169999998339,
+      "coldCalls": 1,
+      "coldTokens": 14,
+      "warmCalls": 0,
+      "navigationUs": 0.17404590000005554,
+      "rssKiB": 82496,
+      "claims": [
+        {
+          "text": "86 visitors at first extended Friday evening.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "tide-log",
+      "targetWords": 20,
+      "sourceWords": 69,
+      "outputWords": 11,
+      "ingestMs": 1.3571670000001177,
+      "previewSetupMs": 0.0005830000000059954,
+      "clientPreviewMs": 0.08129199999984849,
+      "previewMs": 0.08129199999984849,
+      "coldMs": 626.1413750000002,
+      "warmMs": 0.6673749999999927,
+      "coldCalls": 1,
+      "coldTokens": 16,
+      "warmCalls": 0,
+      "navigationUs": 0.12663330000004863,
+      "rssKiB": 82672,
+      "claims": [
+        {
+          "text": "The harbour office found two tide logs from the signal hut.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "candle-wick",
+      "targetWords": 64,
+      "sourceWords": 1210,
+      "outputWords": 50,
+      "ingestMs": 1.7812089999997625,
+      "previewSetupMs": 0.0005419999997684499,
+      "clientPreviewMs": 0.2449590000005628,
+      "previewMs": 0.2449590000005628,
+      "coldMs": 4985.578917000001,
+      "warmMs": 2.215915999999197,
+      "coldCalls": 1,
+      "coldTokens": 66,
+      "warmCalls": 0,
+      "navigationUs": 0.042741599999862954,
+      "rssKiB": 90752,
+      "claims": [
+        {
+          "text": "The flame uses capillary attraction to carry fuel to the center of action, like water rising in salt or up a finger, demonstrating unseen forces. Capillary action makes wet towels and tallow rise, showing how unseen forces move substances. Capillary attraction in wicks and cane enables candles and smoking canes.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

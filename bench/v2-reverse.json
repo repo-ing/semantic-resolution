@@ -1,0 +1,394 @@
+{
+  "revision": "5583f64ae0ca3f426e81b7aa88ab2043687eeb91",
+  "model": "qwen2.5:3b",
+  "order": [
+    "threadcount",
+    "resolution"
+  ],
+  "budget": {
+    "calls": 2,
+    "predictedTokens": 256,
+    "seed": 42
+  },
+  "results": [
+    {
+      "side": "threadcount",
+      "document": "wetland",
+      "targetWords": 20,
+      "sourceWords": 44,
+      "outputWords": 11,
+      "ingestMs": 3.3691250000000537,
+      "previewSetupMs": 0.0004999999999881766,
+      "clientPreviewMs": 0.36083400000006804,
+      "previewMs": 0.36083400000006804,
+      "coldMs": 1599.6679160000003,
+      "warmMs": 1.0635000000002037,
+      "coldCalls": 1,
+      "coldTokens": 19,
+      "warmCalls": 0,
+      "navigationUs": 0.20540000000000874,
+      "rssKiB": 82304,
+      "claims": [
+        {
+          "text": "The wetland survey found 42 nests in eastern marsh in May.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "cooling",
+      "targetWords": 20,
+      "sourceWords": 45,
+      "outputWords": 20,
+      "ingestMs": 1.9572079999998095,
+      "previewSetupMs": 0.0005420000002231973,
+      "clientPreviewMs": 0.034500000000207365,
+      "previewMs": 0.034500000000207365,
+      "coldMs": 1826.9225410000004,
+      "warmMs": 1.3942500000002838,
+      "coldCalls": 1,
+      "coldTokens": 63,
+      "warmCalls": 0,
+      "navigationUs": 0.14337500000001455,
+      "rssKiB": 82528,
+      "claims": [
+        {
+          "text": "Two pumps tested at hilltop lab; one used 18 watts, another 24.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Neither trial assessed long-term durability or cold-weather performance.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "geometry",
+      "targetWords": 20,
+      "sourceWords": 649,
+      "outputWords": 20,
+      "ingestMs": 3.7586249999994834,
+      "previewSetupMs": 0.0008749999997235136,
+      "clientPreviewMs": 0.47770800000034797,
+      "previewMs": 0.47770800000034797,
+      "coldMs": 3974.020208,
+      "warmMs": 3.3494170000012673,
+      "coldCalls": 1,
+      "coldTokens": 73,
+      "warmCalls": 0,
+      "navigationUs": 0.4522500000000946,
+      "rssKiB": 70448,
+      "claims": [
+        {
+          "text": "In your schooldays, you encountered Euclid’s geometry, often with disdain.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Geometric ideas align with real objects, leading to perceived truth.",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "geometry",
+      "targetWords": 64,
+      "sourceWords": 649,
+      "outputWords": 67,
+      "ingestMs": 3.7586249999994834,
+      "previewSetupMs": 0.0008749999997235136,
+      "clientPreviewMs": 0.41266600000017206,
+      "previewMs": 0.41266600000017206,
+      "coldMs": 3128.5425830000004,
+      "warmMs": 5.350166000000172,
+      "coldCalls": 1,
+      "coldTokens": 98,
+      "warmCalls": 0,
+      "navigationUs": 0.07393339999998716,
+      "rssKiB": 72656,
+      "claims": [
+        {
+          "text": "In schooldays, we encountered Euclid's geometry, often seen as true but not always understood. [1] Geometry starts with basic concepts and axioms, proving other statements logically. Truth here means derivability from axioms. [2] While geometry doesn't concern itself with real-world objects, it can be linked to them. [3] Supplementing geometry with a proposition about distances, it becomes a branch of physics, where truth means validity in constructions.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "engine",
+      "targetWords": 20,
+      "sourceWords": 1012,
+      "outputWords": 20,
+      "ingestMs": 8.010167000000365,
+      "previewSetupMs": 0.0005839999994350364,
+      "clientPreviewMs": 0.13116699999955017,
+      "previewMs": 0.13116699999955017,
+      "coldMs": 5486.791583,
+      "warmMs": 2.284332999999606,
+      "coldCalls": 1,
+      "coldTokens": 85,
+      "warmCalls": 0,
+      "navigationUs": 0.10056250000016007,
+      "rssKiB": 73248,
+      "claims": [
+        {
+          "text": "Explains machine's operations for solving problems directly.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Division method essential for machine's success.",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "text": "Two main machine arrangements: operations and variables.",
+          "passages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "engine",
+      "targetWords": 64,
+      "sourceWords": 1012,
+      "outputWords": 60,
+      "ingestMs": 8.010167000000365,
+      "previewSetupMs": 0.0005839999994350364,
+      "clientPreviewMs": 0.23225000000093132,
+      "previewMs": 0.23225000000093132,
+      "coldMs": 3545.045334000002,
+      "warmMs": 2.6119160000016564,
+      "coldCalls": 1,
+      "coldTokens": 115,
+      "warmCalls": 0,
+      "navigationUs": 0.10534169999991719,
+      "rssKiB": 73872,
+      "claims": [
+        {
+          "text": "The machine must perform numerical calculations and distribute results correctly, aiming to eliminate guesswork. It uses columns for numbers, transferring operations to a mill for execution, then placing results in designated columns.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "The machine uses vertical columns of discs for numbers, transferring operations to a mill for execution. Results are placed in designated columns. Division is performed directly, eliminating guesswork.",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "wetland",
+      "targetWords": 20,
+      "sourceWords": 44,
+      "outputWords": 19,
+      "ingestMs": 6.354124999998021,
+      "previewSetupMs": 2.276165999999648,
+      "clientPreviewMs": 0.48333399999683024,
+      "previewMs": 23.1339169999992,
+      "coldMs": 1074.0415839999987,
+      "warmMs": 2.749791999998706,
+      "coldCalls": 1,
+      "coldTokens": 26,
+      "warmCalls": 0,
+      "navigationUs": 0.3913040999999794,
+      "rssKiB": 63936,
+      "claims": [
+        {
+          "text": "The eastern marsh had 42 nests while the western marsh had 17; northern marsh nests unknown due to flooding.",
+          "kind": "unreviewed",
+          "passages": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "cooling",
+      "targetWords": 20,
+      "sourceWords": 45,
+      "outputWords": 15,
+      "ingestMs": 2.602666999999201,
+      "previewSetupMs": 0.578166000002966,
+      "clientPreviewMs": 0.024583000002166955,
+      "previewMs": 5.43054100000154,
+      "coldMs": 828.0486660000024,
+      "warmMs": 1.6437079999996058,
+      "coldCalls": 1,
+      "coldTokens": 24,
+      "warmCalls": 0,
+      "navigationUs": 0.035604199999943374,
+      "rssKiB": 64400,
+      "claims": [
+        {
+          "text": "Pump A, at 18 watts, used less power compared to Pump B at 24 watts.",
+          "kind": "unreviewed",
+          "passages": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "geometry",
+      "targetWords": 20,
+      "sourceWords": 649,
+      "outputWords": 16,
+      "ingestMs": 2.8705410000002303,
+      "previewSetupMs": 1.2677500000027067,
+      "clientPreviewMs": 0.15599999999903957,
+      "previewMs": 7.455874999999651,
+      "coldMs": 806.5423750000009,
+      "warmMs": 0.8927089999997406,
+      "coldCalls": 1,
+      "coldTokens": 24,
+      "warmCalls": 0,
+      "navigationUs": 0.02940840000010212,
+      "rssKiB": 72320,
+      "claims": [
+        {
+          "text": "We cannot ask whether it is true that only one straight line goes through two points.",
+          "kind": "excerpt",
+          "passages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "geometry",
+      "targetWords": 64,
+      "sourceWords": 649,
+      "outputWords": 62,
+      "ingestMs": 2.8705410000002303,
+      "previewSetupMs": 1.2677500000027067,
+      "clientPreviewMs": 0.20108299999992596,
+      "previewMs": 2.1928329999973357,
+      "coldMs": 2.273332999997365,
+      "warmMs": 0.5886250000003201,
+      "coldCalls": 0,
+      "coldTokens": 0,
+      "warmCalls": 0,
+      "navigationUs": 0.03425000000024738,
+      "rssKiB": 73504,
+      "claims": [
+        {
+          "text": "But perhaps this feeling of proud certainty would leave you immediately if some one were to ask you: “What, then, do you mean by the assertion that these propositions are true?” Let us proceed to give this question a little consideration.",
+          "kind": "excerpt",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "text": "We cannot ask if only one straight line passes through two points as it is both meaningless and outside geometry's methods.",
+          "kind": "unreviewed",
+          "passages": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "engine",
+      "targetWords": 20,
+      "sourceWords": 1012,
+      "outputWords": 19,
+      "ingestMs": 2.8828340000000026,
+      "previewSetupMs": 0.44545799999832525,
+      "clientPreviewMs": 0.044708000001264736,
+      "previewMs": 3.4602080000004207,
+      "coldMs": 2539.162292000001,
+      "warmMs": 0.9159580000014103,
+      "coldCalls": 2,
+      "coldTokens": 65,
+      "warmCalls": 0,
+      "navigationUs": 0.05894580000021961,
+      "rssKiB": 82976,
+      "claims": [
+        {
+          "text": "A machine must calculate coefficients like am, an, bm, bn then correctly apply them in relation to x, x^2.",
+          "kind": "unreviewed",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "engine",
+      "targetWords": 64,
+      "sourceWords": 1012,
+      "outputWords": 64,
+      "ingestMs": 2.8828340000000026,
+      "previewSetupMs": 0.44545799999832525,
+      "clientPreviewMs": 0.042209000002912944,
+      "previewMs": 3.173041000001831,
+      "coldMs": 3.2799160000031407,
+      "warmMs": 0.8070840000000317,
+      "coldCalls": 0,
+      "coldTokens": 0,
+      "warmCalls": 0,
+      "navigationUs": 0.04763329999987036,
+      "rssKiB": 85360,
+      "claims": [
+        {
+          "text": "A machine must perform numerical calculations and correctly distribute them for solving problems like (a+bx)(m+nx) = am + (an+bm)x + bnx^2.",
+          "kind": "unreviewed",
+          "passages": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "The difficulties of effecting this combination were far from being among the least; but upon it depended the success of every other.",
+          "kind": "excerpt",
+          "passages": [
+            8
+          ]
+        },
+        {
+          "text": "It is sufficient for this purpose that the first disc represent units, the second tens, the third hundreds, and so on.",
+          "kind": "excerpt",
+          "passages": [
+            14
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Resolution reader</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>Resolution <span>Reading desk</span></header>
+  <main>
+    <form id="importer">
+      <label for="input">Source document</label
+      ><textarea
+        id="input"
+        rows="5"
+        required
+        placeholder="Paste a document to read at different lengths"
+      ></textarea
+      ><button>Open document</button>
+    </form>
+    <div class="imports">
+      <label
+        >Open file
+        <input
+          id="file"
+          type="file"
+          accept=".pdf,.epub,.html,.htm,.txt,.md,.markdown,.json,.csv"
+      /></label>
+      <form id="linkForm">
+        <label for="url">Article URL</label>
+        <input type="url" id="url" required placeholder="https://…" /><button>
+          Open link
+        </button>
+      </form>
+      <label
+        >Recent documents
+        <select id="recent">
+          <option value="">Choose a document</option>
+        </select></label
+      >
+    </div>
+    <section id="desk" hidden>
+      <div class="controls">
+        <label for="budget">Reading length <output id="count"></output></label
+        ><input id="budget" type="range" min="1" /><button id="stop">
+          Stop generation
+        </button>
+      </div>
+      <div class="tools">
+        <button data-size="20">Brief</button
+        ><button data-size="80">Paragraph</button
+        ><button data-size="full">Full source</button
+        ><button id="copy">Copy view</button
+        ><button id="export">Save offline reader</button
+        ><a id="original" hidden>Download original</a>
+      </div>
+      <label class="map"
+        >Source position <input id="position" type="range" min="0" value="0"
+      /></label>
+      <p id="status" role="status"></p>
+      <div class="columns">
+        <section>
+          <h1>Reading view</h1>
+          <div id="reading"></div>
+        </section>
+        <aside>
+          <h2>Original evidence</h2>
+          <pre id="source"></pre>
+        </aside>
+      </div>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+  <script type="module" src="/reader.js"></script>
+</html>

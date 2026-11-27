@@ -1,0 +1,114 @@
+{
+  "revision": "5583f64ae0ca3f426e81b7aa88ab2043687eeb91",
+  "model": "qwen2.5:3b",
+  "budget": {
+    "words": 20,
+    "calls": 2,
+    "predictedTokens": 256,
+    "seed": 42
+  },
+  "results": [
+    {
+      "side": "resolution",
+      "document": "wetland",
+      "ingestMs": 4.925958000000037,
+      "previewMs": 6.478833000000009,
+      "coldMs": 2673.5610420000003,
+      "warmMs": 3.4951249999999163,
+      "coldCalls": 1,
+      "coldTokens": 80,
+      "warmCalls": 0,
+      "navigationUs": 0.3170166999999765,
+      "rssKiB": 98640,
+      "claims": [
+        {
+          "text": "Flooding prevented the survey of the northern marsh.",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "text": "The total number of nests in the entire reserve was not estimated.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "cooling",
+      "ingestMs": 63.696208999999726,
+      "previewMs": 3.969875000000229,
+      "coldMs": 1815.8543329999998,
+      "warmMs": 3.3910830000004353,
+      "coldCalls": 1,
+      "coldTokens": 72,
+      "warmCalls": 0,
+      "navigationUs": 0.05991670000003069,
+      "rssKiB": 99008,
+      "claims": [
+        {
+          "text": "Pump A used 18 watts in the short loop test.",
+          "passages": [
+            1
+          ]
+        },
+        {
+          "text": "Pump B used 24 watts in the short loop test.",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "wetland",
+      "ingestMs": 2.7790829999994457,
+      "previewMs": 0.34695900000042457,
+      "coldMs": 1054.9310420000002,
+      "warmMs": 2.0246250000000146,
+      "coldCalls": 1,
+      "coldTokens": 19,
+      "warmCalls": 0,
+      "navigationUs": 0.43864169999997105,
+      "rssKiB": 82560,
+      "claims": [
+        {
+          "text": "The wetland survey found 42 nests in eastern marsh in May.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "cooling",
+      "ingestMs": 2.529000000000451,
+      "previewMs": 0.0704169999999067,
+      "coldMs": 1650.3128339999994,
+      "warmMs": 1.980083000000377,
+      "coldCalls": 1,
+      "coldTokens": 63,
+      "warmCalls": 0,
+      "navigationUs": 0.3390666000001147,
+      "rssKiB": 61792,
+      "claims": [
+        {
+          "text": "Two pumps tested at hilltop lab; one used 18 watts, another 24.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Neither trial assessed long-term durability or cold-weather performance.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

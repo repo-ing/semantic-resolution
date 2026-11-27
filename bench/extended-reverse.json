@@ -1,0 +1,395 @@
+{
+  "revision": "5583f64ae0ca3f426e81b7aa88ab2043687eeb91",
+  "model": "qwen2.5:3b",
+  "order": [
+    "threadcount",
+    "resolution"
+  ],
+  "budget": {
+    "calls": 2,
+    "predictedTokens": 256,
+    "seed": 42
+  },
+  "results": [
+    {
+      "side": "threadcount",
+      "document": "wetland",
+      "targetWords": 20,
+      "sourceWords": 44,
+      "outputWords": 11,
+      "ingestMs": 3.502124999999978,
+      "previewMs": 0.33970800000008694,
+      "coldMs": 1598.96475,
+      "warmMs": 2.329041999999845,
+      "coldCalls": 1,
+      "coldTokens": 19,
+      "warmCalls": 0,
+      "navigationUs": 0.31614589999999226,
+      "rssKiB": 82544,
+      "claims": [
+        {
+          "text": "The wetland survey found 42 nests in eastern marsh in May.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "cooling",
+      "targetWords": 20,
+      "sourceWords": 45,
+      "outputWords": 20,
+      "ingestMs": 2.0450410000003103,
+      "previewMs": 0.04108300000007148,
+      "coldMs": 1587.5709579999998,
+      "warmMs": 1.9228339999999662,
+      "coldCalls": 1,
+      "coldTokens": 63,
+      "warmCalls": 0,
+      "navigationUs": 0.23099160000001576,
+      "rssKiB": 82720,
+      "claims": [
+        {
+          "text": "Two pumps tested at hilltop lab; one used 18 watts, another 24.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Neither trial assessed long-term durability or cold-weather performance.",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "geometry",
+      "targetWords": 20,
+      "sourceWords": 649,
+      "outputWords": 20,
+      "ingestMs": 2.642166999999972,
+      "previewMs": 0.33533400000033,
+      "coldMs": 3250.0014170000004,
+      "warmMs": 1.7239159999999174,
+      "coldCalls": 1,
+      "coldTokens": 73,
+      "warmCalls": 0,
+      "navigationUs": 0.13435000000008585,
+      "rssKiB": 90832,
+      "claims": [
+        {
+          "text": "In your schooldays, you encountered Euclid’s geometry, often with disdain.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Geometric ideas align with real objects, leading to perceived truth.",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "geometry",
+      "targetWords": 64,
+      "sourceWords": 649,
+      "outputWords": 67,
+      "ingestMs": 2.642166999999972,
+      "previewMs": 0.17437500000050932,
+      "coldMs": 2277.826459000001,
+      "warmMs": 0.7242499999993015,
+      "coldCalls": 1,
+      "coldTokens": 98,
+      "warmCalls": 0,
+      "navigationUs": 0.03666249999987485,
+      "rssKiB": 91280,
+      "claims": [
+        {
+          "text": "In schooldays, we encountered Euclid's geometry, often seen as true but not always understood. [1] Geometry starts with basic concepts and axioms, proving other statements logically. Truth here means derivability from axioms. [2] While geometry doesn't concern itself with real-world objects, it can be linked to them. [3] Supplementing geometry with a proposition about distances, it becomes a branch of physics, where truth means validity in constructions.",
+          "passages": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "engine",
+      "targetWords": 20,
+      "sourceWords": 1012,
+      "outputWords": 20,
+      "ingestMs": 1.5169580000001588,
+      "previewMs": 0.11162500000136788,
+      "coldMs": 4422.4755000000005,
+      "warmMs": 2.2664160000003903,
+      "coldCalls": 1,
+      "coldTokens": 85,
+      "warmCalls": 0,
+      "navigationUs": 0.1857125000000451,
+      "rssKiB": 87824,
+      "claims": [
+        {
+          "text": "Explains machine's operations for solving problems directly.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "Division method essential for machine's success.",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "text": "Two main machine arrangements: operations and variables.",
+          "passages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "side": "threadcount",
+      "document": "engine",
+      "targetWords": 64,
+      "sourceWords": 1012,
+      "outputWords": 60,
+      "ingestMs": 1.5169580000001588,
+      "previewMs": 0.22283299999980954,
+      "coldMs": 2904.960582999998,
+      "warmMs": 1.6230830000022252,
+      "coldCalls": 1,
+      "coldTokens": 115,
+      "warmCalls": 0,
+      "navigationUs": 0.19977079999989655,
+      "rssKiB": 69072,
+      "claims": [
+        {
+          "text": "The machine must perform numerical calculations and distribute results correctly, aiming to eliminate guesswork. It uses columns for numbers, transferring operations to a mill for execution, then placing results in designated columns.",
+          "passages": [
+            0
+          ]
+        },
+        {
+          "text": "The machine uses vertical columns of discs for numbers, transferring operations to a mill for execution. Results are placed in designated columns. Division is performed directly, eliminating guesswork.",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "wetland",
+      "targetWords": 20,
+      "sourceWords": 44,
+      "outputWords": 20,
+      "ingestMs": 4.817291999999725,
+      "previewMs": 6.710209000000759,
+      "coldMs": 2184.9743339999986,
+      "warmMs": 6.046791000000667,
+      "coldCalls": 1,
+      "coldTokens": 80,
+      "warmCalls": 0,
+      "navigationUs": 0.43199580000000426,
+      "rssKiB": 79824,
+      "claims": [
+        {
+          "text": "Flooding prevented the survey of the northern marsh.",
+          "kind": "unreviewed",
+          "passages": [
+            2
+          ]
+        },
+        {
+          "text": "The total number of nests in the entire reserve was not estimated.",
+          "kind": "unreviewed",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "cooling",
+      "targetWords": 20,
+      "sourceWords": 45,
+      "outputWords": 20,
+      "ingestMs": 71.92595799999981,
+      "previewMs": 4.77654099999927,
+      "coldMs": 1886.8820830000004,
+      "warmMs": 1.4593750000021828,
+      "coldCalls": 1,
+      "coldTokens": 72,
+      "warmCalls": 0,
+      "navigationUs": 0.03516249999993306,
+      "rssKiB": 80624,
+      "claims": [
+        {
+          "text": "Pump A used 18 watts in the short loop test.",
+          "kind": "unreviewed",
+          "passages": [
+            1
+          ]
+        },
+        {
+          "text": "Pump B used 24 watts in the short loop test.",
+          "kind": "unreviewed",
+          "passages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "geometry",
+      "targetWords": 20,
+      "sourceWords": 649,
+      "outputWords": 20,
+      "ingestMs": 62.499667000000045,
+      "previewMs": 4.169207999999344,
+      "coldMs": 3120.2206659999974,
+      "warmMs": 5.59270800000013,
+      "coldCalls": 1,
+      "coldTokens": 54,
+      "warmCalls": 0,
+      "navigationUs": 0.07940420000013546,
+      "rssKiB": 87296,
+      "claims": [
+        {
+          "text": "Geometry sets out from certain conceptions such as “plane,” “point,” and “straight line,” with which we are able to associate",
+          "kind": "excerpt",
+          "passages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "geometry",
+      "targetWords": 64,
+      "sourceWords": 649,
+      "outputWords": 24,
+      "ingestMs": 62.499667000000045,
+      "previewMs": 4.111000000000786,
+      "coldMs": 4105.553042000003,
+      "warmMs": 4.87133299999914,
+      "coldCalls": 2,
+      "coldTokens": 93,
+      "warmCalls": 0,
+      "navigationUs": 0.07182500000017171,
+      "rssKiB": 66800,
+      "claims": [
+        {
+          "text": "Geometry is a logical structure based on axioms such as those of points, lines, and planes.",
+          "kind": "unreviewed",
+          "passages": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "text": "We can now legitimately ask as to the",
+          "kind": "excerpt",
+          "passages": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "engine",
+      "targetWords": 20,
+      "sourceWords": 1012,
+      "outputWords": 14,
+      "ingestMs": 66.27008299999943,
+      "previewMs": 5.595832999999402,
+      "coldMs": 3812.404499999997,
+      "warmMs": 4.055791999999201,
+      "coldCalls": 1,
+      "coldTokens": 44,
+      "warmCalls": 0,
+      "navigationUs": 0.06946669999997539,
+      "rssKiB": 70592,
+      "claims": [
+        {
+          "text": "The machine's operation requires two sets of powers: numerical calculations and distribution of values.",
+          "kind": "unreviewed",
+          "passages": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "side": "resolution",
+      "document": "engine",
+      "targetWords": 64,
+      "sourceWords": 1012,
+      "outputWords": 37,
+      "ingestMs": 66.27008299999943,
+      "previewMs": 3.502667000000656,
+      "coldMs": 6752.599375000002,
+      "warmMs": 2.3607499999998254,
+      "coldCalls": 2,
+      "coldTokens": 174,
+      "warmCalls": 0,
+      "navigationUs": 0.0489000000001397,
+      "rssKiB": 71712,
+      "claims": [
+        {
+          "text": "The machine can execute numerical calculations and distribute values correctly without human intervention.",
+          "kind": "unreviewed",
+          "passages": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "text": "The machine requires two distinct arrangements for operations: one for operations and one for variables.",
+          "kind": "unreviewed",
+          "passages": [
+            17,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "text": "The mill is the apparatus that executes the operations.",
+          "kind": "unreviewed",
+          "passages": [
+            23,
+            24,
+            25
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/target/
+/dist/
+/node_modules/
+/.resolution/
+
+.DS_Store
+.env
+.env.*

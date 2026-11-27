@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f9f7f1;
+  color: #202d28;
+  font:
+    16px/1.55 "Source Sans 3",
+    system-ui,
+    sans-serif;
+}
+header {
+  padding: 1.2rem 5vw;
+  background: #1a3932;
+  color: white;
+  font:
+    2rem Georgia,
+    serif;
+}
+header span {
+  font: 14px system-ui;
+  margin-left: 1rem;
+  color: #ceddd3;
+}
+main {
+  max-width: 1220px;
+  margin: auto;
+  padding: 2rem 5vw;
+}
+textarea {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid #949f94;
+  background: #fffefa;
+  padding: 0.8rem;
+  font: inherit;
+}
+button {
+  background: #244e43;
+  border: 0;
+  border-radius: 3px;
+  color: white;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+label {
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+input {
+  accent-color: #346f58;
+  flex: 1;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+.columns section,
+.columns aside {
+  min-width: 0;
+}
+h1,
+h2 {
+  font:
+    1.5rem Georgia,
+    serif;
+}
+#reading,
+#source {
+  font:
+    1.1rem/1.7 Georgia,
+    serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 58vh;
+  overflow: auto;
+  margin: 0;
+}
+#source {
+  padding: 1rem;
+  background: #eaece3;
+}
+.claim,
+.passage {
+  cursor: pointer;
+}
+.claim {
+  display: block;
+  padding: 0.4rem;
+  border-left: 3px solid transparent;
+}
+.active {
+  background: #e5eadd;
+  border-color: #38705c;
+}
+.passage.active {
+  background: #f4d799;
+}
+.token {
+  display: inline-block;
+}
+.refs {
+  font: 12px system-ui;
+  color: #446050;
+  margin: 0.4rem;
+}
+.refs button {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  padding: 0.2rem;
+}
+#status {
+  color: #49604f;
+}
+#error {
+  color: #952f26;
+}
+@media (max-width: 680px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  #source {
+    max-height: 32vh;
+  }
+}
+.imports,
+.tools,
+.map {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.imports label,
+.imports form {
+  font-size: 0.86rem;
+}
+.imports input {
+  max-width: 16rem;
+}
+.tools button {
+  background: #e1e9de;
+  color: #214332;
+}
+.map input {
+  min-width: 6rem;
+}
+.imports[hidden],
+button[hidden],
+a[hidden] {
+  display: none;
+}
